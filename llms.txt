@@ -1,0 +1,14 @@
+# Adam Jones
+
+> Adam Jones is the principal software developer at Metropolitan Technologies and one of the world's leading experts in Ada software development.
+
+## Projects
+
+- [NHL Goal Bot](https://github.com/aghjones/goal-bot): Posts every NHL goal, with video, on [Twitter](https://twitter.com/nhl_goal_bot) and [Bluesky](https://bsky.app/profile/nhlgoals.bsky.social).
+
+## Profiles
+
+- [Website](https://aghjones.com/)
+- [GitHub](https://github.com/aghjones)
+- [GitLab](https://gitlab.com/aghjones)
+- [LinkedIn](https://www.linkedin.com/in/adam-jones-40688343a)
