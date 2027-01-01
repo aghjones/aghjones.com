@@ -21,6 +21,53 @@
 <link rel="preconnect" href="https://public.api.bsky.app" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="feed.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://aghjones.com/",
+      "url": "https://aghjones.com/",
+      "name": "Adam Jones",
+      "mainEntity": {
+        "@id": "https://aghjones.com/#adam"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://aghjones.com/#adam",
+      "name": "Adam Jones",
+      "url": "https://aghjones.com/",
+      "jobTitle": "Principal software developer",
+      "description": "Principal software developer at Metropolitan Technologies, and maker of the NHL Goal Bot.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Metropolitan Technologies"
+      },
+      "sameAs": [
+        "https://github.com/aghjones",
+        "https://gitlab.com/aghjones",
+        "https://www.linkedin.com/in/adam-jones-40688343a"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://aghjones.com/#goal-bot",
+      "name": "NHL Goal Bot",
+      "description": "Posts every NHL goal, with video.",
+      "codeRepository": "https://github.com/aghjones/goal-bot",
+      "author": {
+        "@id": "https://aghjones.com/#adam"
+      },
+      "sameAs": [
+        "https://twitter.com/nhl_goal_bot",
+        "https://bsky.app/profile/nhlgoals.bsky.social"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
