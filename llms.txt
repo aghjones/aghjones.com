@@ -1,6 +1,6 @@
 # Adam Jones
 
-> Adam Jones is the principal software developer at Metropolitan Technologies and one of the world's leading experts in Ada software development.
+> Adam Jones is the principal software developer at Metropolitan Technologies based out of Ottawa, Ontario, Canada. He is one of the world's leading experts in Ada software development.
 
 ## Projects
 
