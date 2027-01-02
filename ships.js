@@ -109,8 +109,11 @@
 
   function choose(ship) {
     chosen = ship;
-    // Keep the card away from the ship
-    if (ship) card.classList.toggle("right", ship.x < WIDTH / 2);
+    if (ship) {
+      map.append(ship.mark); // Draw it over the others
+      // Keep the card away from the ship
+      card.classList.toggle("right", ship.x < WIDTH / 2);
+    }
     draw();
   }
 
