@@ -6,7 +6,7 @@
 
 - [NHL Goal Bot](https://github.com/aghjones/goal-bot): Posts every NHL goal on [Twitter](https://twitter.com/nhl_goal_bot) and [Bluesky](https://bsky.app/profile/did:plc:hgs2eihs5wz2wqp647f5ox74).
 - [NFL Touchdown Bot](https://github.com/aghjones/td-bot): Posts every NFL touchdown on [Twitter](https://twitter.com/nfltdbot) and [Bluesky](https://bsky.app/profile/did:plc:bwfk5n67yg3siyjcbrfa4ocf).
-- [NMEA 0183](https://github.com/aghjones/nmea-0183): An Ada library that decodes ship tracking data (AIS), with a live demo on [the website](https://aghjones.com/).
+- [NMEA 0183](https://github.com/aghjones/nmea-0183): An Ada library that decodes ship tracking data (AIS), with a live map at [ais.aghj.io](https://ais.aghj.io/).
 
 ## Profiles
 
