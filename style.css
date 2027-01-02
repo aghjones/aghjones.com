@@ -16,7 +16,7 @@
 [hidden] { display: none !important; }
 
 body {
-  max-width: 68rem;
+  max-width: 84rem;
   margin: 0 auto;
   padding: 0 1.75rem;
   background: #fff;
@@ -69,7 +69,7 @@ section > p { margin-top: 0.25rem; color: var(--muted); }
 .screen svg { width: 1.375rem; height: 1.375rem; margin-left: 0.1875rem; fill: currentColor; }
 .screen > a { display: grid; place-items: center; height: 100%; color: #fff; font-weight: 600; }
 
-.harbour { margin-top: 0.75rem; overflow: hidden; border-radius: 1rem; background: #fff; }
+.harbour { container-type: inline-size; margin-top: 0.75rem; overflow: hidden; border-radius: 1rem; background: #fff; }
 .harbour svg { display: block; width: 100%; aspect-ratio: 3 / 2; background: #9dcfea; cursor: pointer; }
 .harbour .land { fill: #eef4f7; }
 .harbour text { fill: var(--muted); font-size: 2.25rem; font-weight: 600; text-anchor: middle; }
@@ -96,6 +96,12 @@ section > p { margin-top: 0.25rem; color: var(--muted); }
 .credit { padding: 0 1rem 1rem; color: var(--muted); font-size: 0.875rem; }
 .credit a { color: inherit; }
 
+/* On a small map, the details go below it */
+@container (max-width: 30rem) {
+  .harbour text { font-size: 3.25rem; }
+  .ship, .ship.right { position: relative; inset: auto; width: auto; max-height: none; border-radius: 0; box-shadow: 0 1px 0 var(--ice); }
+}
+
 @media (max-width: 600px) {
   body { padding: 0 0.625rem; }
   header { padding: 2rem 1.5rem 1rem; }
@@ -105,6 +111,4 @@ section > p { margin-top: 0.25rem; color: var(--muted); }
   main { margin: 0 0 0.625rem; gap: 0.625rem; }
   section { padding: 1.5rem 0.5rem 0.5rem; }
   .post { padding: 1rem; }
-  .harbour text { font-size: 3.25rem; }
-  .ship, .ship.right { position: relative; inset: auto; width: auto; max-height: none; border-radius: 0; box-shadow: 0 1px 0 var(--ice); }
 }
