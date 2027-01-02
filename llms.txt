@@ -4,7 +4,8 @@
 
 ## Projects
 
-- [NHL Goal Bot](https://github.com/aghjones/goal-bot): Posts every NHL goal, with video, on [Twitter](https://twitter.com/nhl_goal_bot) and [Bluesky](https://bsky.app/profile/nhlgoals.bsky.social).
+- [NHL Goal Bot](https://github.com/aghjones/goal-bot): Posts every NHL goal, with video, on [Twitter](https://twitter.com/nhl_goal_bot) and [Bluesky](https://bsky.app/profile/did:plc:hgs2eihs5wz2wqp647f5ox74).
+- [NFL Touchdown Bot](https://github.com/aghjones/td-bot): Posts NFL touchdowns, with video, on [Twitter](https://twitter.com/nfltdbot) and [Bluesky](https://bsky.app/profile/did:plc:bwfk5n67yg3siyjcbrfa4ocf).
 
 ## Profiles
 

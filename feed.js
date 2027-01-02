@@ -1,14 +1,17 @@
-// Shows the goal bot's latest post. It comes from Bluesky, where anyone can read posts without an
+// Shows each bot's latest post. They come from Bluesky, where anyone can read posts without an
 // account. Twitter's own feed only shows old posts to people who aren't signed in.
-(() => {
-  const HANDLE = "nhlgoals.bsky.social";
+//
+// Each .feed element names the bot, its Bluesky account (a handle, or an ID that stays the same when
+// the handle changes) and what it posts. A feed that starts out hidden appears with its first post.
+const CHECK_EVERY = 60_000;
+
+function follow(feed) {
+  const { account, bot, kind } = feed.dataset;
   const FEED = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed" +
-    `?actor=${HANDLE}&filter=posts_no_replies&limit=20`;
-  const CHECK_EVERY = 60_000;
+    `?actor=${account}&filter=posts_no_replies&limit=20`;
   const PLAY_ICON = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg></span>';
 
-  const feed = document.getElementById("feed");
-  const message = document.getElementById("message");
+  const message = feed.querySelector(".message");
   let shown = null; // The address of the post on the page
   let stream = null;
 
@@ -19,12 +22,12 @@
     return made;
   }
 
-  // Returns null for anything that isn't a goal with a video
+  // Returns null for anything that isn't a post with a video
   function read({ post }) {
     if (!post.embed?.playlist) return null;
     return {
       text: post.record.text.replace(/#\S+/g, "").trim(),
-      link: `https://bsky.app/profile/${HANDLE}/post/${post.uri.split("/").pop()}`,
+      link: `https://bsky.app/profile/${account}/post/${post.uri.split("/").pop()}`,
       avatar: post.author.avatar,
       posted: new Date(post.record.createdAt),
       video: post.embed.playlist,
@@ -92,7 +95,7 @@
 
   function openPost(post, screen) {
     stop();
-    const link = element("a", "Watch this goal on Bluesky");
+    const link = element("a", `Watch this ${kind} on Bluesky`);
     link.href = post.link;
     screen.replaceChildren(link);
   }
@@ -118,7 +121,7 @@
     const avatar = element("img", undefined, "avatar");
     avatar.alt = "";
     if (post.avatar) avatar.src = post.avatar;
-    const name = element("p", "NHL Goal Bot", "name");
+    const name = element("p", bot, "name");
     const time = element("a", ago(post.posted));
     time.href = post.link;
     name.append(time);
@@ -136,24 +139,27 @@
       const response = await fetch(FEED);
       if (!response.ok) throw new Error(`Bluesky answered ${response.status}`);
       post = (await response.json()).feed.map(read).find(Boolean);
-      if (!post) throw new Error("No goals found");
+      if (!post) throw new Error(`No ${kind}s found`);
     } catch {
-      if (!shown) message.textContent = "The latest goal couldn't be loaded. See it on Twitter or Bluesky.";
+      if (!shown) message.textContent = `The latest ${kind} couldn't be loaded. See it on Twitter or Bluesky.`;
       return;
     }
     if (post.link === shown) {
       feed.querySelector(".name a").textContent = ago(post.posted);
       return;
     }
-    // Don't interrupt someone who's watching. The new goal appears at a later check.
+    // Don't interrupt someone who's watching. The new post appears at a later check.
     const video = feed.querySelector("video");
     if (video && !video.paused && !video.ended) return;
     stop();
     shown = post.link;
     feed.replaceChildren(build(post));
+    feed.hidden = false;
   }
 
   update();
   setInterval(() => { if (!document.hidden) update(); }, CHECK_EVERY);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
-})();
+}
+
+document.querySelectorAll(".feed").forEach(follow);
