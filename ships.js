@@ -6,8 +6,8 @@
 // compiled to WebAssembly, with the functions in its examples/browser directory.
 (() => {
   // The edges of the map, in degrees. The coastline in index.html is drawn for these.
-  const SOUTH = 49.265, WEST = -123.175, NORTH = 49.335, EAST = -123.067654;
-  const SIZE = 1000; // The width and height of the map, in its own units
+  const SOUTH = 49.265, WEST = -123.175, NORTH = 49.335, EAST = -123.013981;
+  const WIDTH = 1500, HEIGHT = 1000; // The size of the map, in its own units
 
   const FEED = "https://ais.openwaters.io/v1/stream" +
     `?bbox=${SOUTH},${WEST},${NORTH},${EAST}&snapshot=1`;
@@ -19,7 +19,8 @@
   const MOVING = 0.5; // Knots
   const DEGREES_PER_KNOT_MS = 1 / 60 / 3_600_000;
 
-  const TAP_DISTANCE = 60; // In the map's units
+  const TAP_DISTANCE = 28; // Pixels
+  const MARK_SCALE = 0.42; // Pixels for each unit of the shapes below
 
   const MOVING_SHAPE = "M0-26 15 20 0 12-15 20z";
   const STILL_SHAPE = "M0-11a11 11 0 1 0 .1 0z";
@@ -96,8 +97,9 @@
   // Ships can be small and close together, so this chooses the nearest one to the click
   map.addEventListener("click", event => {
     const { left, top, width } = map.getBoundingClientRect();
-    const x = (event.clientX - left) / width * SIZE, y = (event.clientY - top) / width * SIZE;
-    const away = ship => Math.hypot(ship.x - x, ship.y - y);
+    const unit = width / WIDTH;
+    const x = (event.clientX - left) / unit, y = (event.clientY - top) / unit;
+    const away = ship => Math.hypot(ship.x - x, ship.y - y) * unit;
     const near = [...ships.values()].filter(ship => ship.mark && away(ship) < TAP_DISTANCE);
     near.sort((one, other) => away(one) - away(other));
     choose(near[0] ?? null);
@@ -108,7 +110,7 @@
   function choose(ship) {
     chosen = ship;
     // Keep the card away from the ship
-    if (ship) card.classList.toggle("low", ship.y < SIZE / 2);
+    if (ship) card.classList.toggle("right", ship.x < WIDTH / 2);
     draw();
   }
 
@@ -160,11 +162,13 @@
       latitude += distance * Math.cos(course);
       longitude += distance * Math.sin(course) / Math.cos(latitude * Math.PI / 180);
     }
-    return [(longitude - WEST) / (EAST - WEST) * SIZE, (NORTH - latitude) / (NORTH - SOUTH) * SIZE];
+    return [(longitude - WEST) / (EAST - WEST) * WIDTH, (NORTH - latitude) / (NORTH - SOUTH) * HEIGHT];
   }
 
   function draw() {
     let count = 0, moving = 0;
+    // Ships are the same size on the screen whatever the size of the map
+    const scale = MARK_SCALE * WIDTH / map.getBoundingClientRect().width;
     for (const [mmsi, ship] of ships) {
       if (!ship.mark) continue;
       if (Date.now() - ship.time > FORGET_AFTER) {
@@ -174,14 +178,14 @@
         continue;
       }
       const [x, y] = place(ship);
-      const inside = x >= 0 && x <= SIZE && y >= 0 && y <= SIZE;
+      const inside = x >= 0 && x <= WIDTH && y >= 0 && y <= HEIGHT;
       const turn = isMoving(ship) ? ship.heading ?? ship.course : 0;
       const shape = ship.mark.lastChild;
       // Move a little way each time, so that a new message doesn't make the ship jump
       ship.x = ship.x === undefined ? x : ship.x + (x - ship.x) / 5;
       ship.y = ship.y === undefined ? y : ship.y + (y - ship.y) / 5;
       ship.mark.setAttribute("transform", `translate(${ship.x.toFixed(1)} ${ship.y.toFixed(1)})`);
-      shape.setAttribute("transform", `rotate(${turn})`);
+      shape.setAttribute("transform", `rotate(${turn}) scale(${scale.toFixed(2)})`);
       shape.setAttribute("d", isMoving(ship) ? MOVING_SHAPE : STILL_SHAPE);
       ship.mark.classList.toggle("chosen", ship === chosen);
       if (inside) count += 1;
