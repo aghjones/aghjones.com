@@ -2,7 +2,7 @@
 // account. Twitter's own feed only shows old posts to people who aren't signed in.
 //
 // Each .feed element names the bot, its Bluesky account (a handle, or an ID that stays the same when
-// the handle changes) and what it posts. A feed that starts out hidden appears with its first post.
+// the handle changes) and what it posts.
 const CHECK_EVERY = 60_000;
 
 function follow(feed) {
@@ -127,9 +127,9 @@ function follow(feed) {
     name.append(time);
     const screen = element("div", undefined, "screen");
     showPicture(post, screen);
-    const body = element("div");
-    body.append(name, element("p", post.text, "text"), screen);
-    article.append(avatar, body);
+    const header = element("header");
+    header.append(avatar, name);
+    article.append(header, element("p", post.text, "text"), screen);
     return article;
   }
 
@@ -139,9 +139,12 @@ function follow(feed) {
       const response = await fetch(FEED);
       if (!response.ok) throw new Error(`Bluesky answered ${response.status}`);
       post = (await response.json()).feed.map(read).find(Boolean);
-      if (!post) throw new Error(`No ${kind}s found`);
     } catch {
       if (!shown) message.textContent = `The latest ${kind} couldn't be loaded. See it on Twitter or Bluesky.`;
+      return;
+    }
+    if (!post) {
+      if (!shown) message.textContent = `The next ${kind} will appear here.`;
       return;
     }
     if (post.link === shown) {
@@ -154,7 +157,6 @@ function follow(feed) {
     stop();
     shown = post.link;
     feed.replaceChildren(build(post));
-    feed.hidden = false;
   }
 
   update();
